@@ -27,13 +27,21 @@ If you are using the K2 camera on the Titan, you will need to go to the Gatan co
 
 ### Falcon 3
 
-If you are using the Falcon 3, first you need to select the folder name in EPU for storing the images. We recommend to follow the convetion of project code + '_epu' (e.g, dbb00072_epu, sll00069_epu, etc). Then the raw data can be found in `/mnt/krios-falcon3` (or `/mnt/talos-falcon3`). You can launch the following **rsync** command to keep copying new data to your project directory. For example, if you project is **dbb00072**:
+If you are using the Falcon 3, first you need to select the folder name in EPU for storing the images. We recommend to follow the convetion of project code + '_epu' (e.g, dbb00072_epu, sll00069_epu, etc). Then the raw data can be found in `/mnt/krios-falcon3` (or `/mnt/talos-falcon3`). You can use the command `copy-falcon3-data` to copy the data to your project folder. You only need to provide the input folder and the Project Code will be inferred from there and the folder where frames will be transferred (using `rsync` internally).
 
 ```bash
+$ copy-falcon3-data /mnt/talos-falcon3/dbb00073_20180126_EPU
+```
+The following lines are the output from the command (not need to by executed by the user)
 
-while true ; do echo 'start'; rsync -avuP /mnt/krios-falcon3/dbb00072_epu/ /data/staging/sll/sll00061/f3_frames/; echo 'finished - wait 30 seconds'; sleep 30; done
+```
+$ Output folder: /data/staging/dbb/dbb00073/f3_frames
+$ rsync -avuP /mnt/talos-falcon3/dbb00073_20180126_EPU/ /data/staging/dbb/dbb00073/f3_frames/
+$ rsync -avuP /mnt/talos-falcon3/dbb00073_20180126_EPU/ /data/staging/dbb/dbb00073/f3_frames/
 ```
 
 ## 4. Execute Scipion streaming pipeline
 
 If you have selected to use Scipion for streaming pre-processing, then you should get a newly created Scipion project. You can then go through each protocol, provide input parameters for each protocol and execute them. If everything went fine, you should have now running protocols (yellow boxes) as shown below:
+
+<img src="https://github.com/delarosatrevin/scipion-session/wiki/images/scipion-project.png">
