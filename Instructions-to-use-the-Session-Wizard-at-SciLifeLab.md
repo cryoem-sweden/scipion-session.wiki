@@ -1,6 +1,4 @@
 
-# Instructions to use the Session-Wizard at SciLifeLab
-
 As part of the computational infrastructure of the SciLifeLab Cryo-EM Facility, we have implemented a simple tracking system to have kind of electronic notebook of each microscope session. It is very **IMPORTANT** that all users go through the provided Session-Wizard, independently if one plans to use Scipion for streaming processing or not. This wizard will do for you: 
 1. Create the required folders to store acquired images
 2. Create the text file required by Stefan (maybe removed in the future)
