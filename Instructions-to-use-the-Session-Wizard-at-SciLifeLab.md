@@ -8,7 +8,7 @@ As part of the computational infrastructure of the SciLifeLab Cryo-EM Facility, 
 ## 1. Launch the wizard from the command line
 From the Linux `cryo-workstation` (either 1 or 2) by the microscope, open a terminal window to connect to the `cryo-staging` machine by typing: `ssh -Y cryo-staging`. After that, you need to execute the command to start the session: `session-titan` (or session-talos depending on your booking). The following screenshot shows the terminal windows and both commands:
 
-includegraphics[scale=1]{images/session-titan.png}
+<img src="https://github.com/delarosatrevin/scipion-session/wiki/images/terminal-screenshoot.png">
 
 After typing the session command, it should appears a GUI where it is possible to setup the parameters as explained in the next section.
 
